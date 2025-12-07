@@ -223,9 +223,21 @@ code-explorer/
 
 The backend stores the current project path in `backend/storage/project.json`. This persists between sessions.
 
-### Ollama
+### AI Server Configuration
 
-By default, the AI service connects to `http://localhost:11434`. To use a different endpoint, modify the `OllamaService` constructor.
+By default, the AI service connects to `http://localhost:11434` (Ollama default).
+
+To use a different AI server (like LM Studio or a remote server), set the environment variable:
+
+```bash
+# For LM Studio (default port 1234)
+export AI_API_URL=http://localhost:1234
+
+# For a remote server
+export AI_API_URL=http://your-server:1234
+```
+
+Or modify directly in `backend/src/Services/OllamaService.php`.
 
 Recommended models:
 - `llama3.2` - Good balance of speed and quality

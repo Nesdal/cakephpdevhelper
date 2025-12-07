@@ -14,9 +14,11 @@ class OllamaService
     private string $model;
 
     public function __construct(
-        string $baseUrl = 'http://26.112.46.30:1234',
+        ?string $baseUrl = null,
         string $model = 'default'
     ) {
+        // Use environment variable, or fall back to localhost
+        $baseUrl = $baseUrl ?? getenv('AI_API_URL') ?: 'http://localhost:11434';
         $this->baseUrl = $baseUrl;
         $this->model = $model;
         $this->client = new Client([
