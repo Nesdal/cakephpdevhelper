@@ -1,0 +1,27 @@
+{
+    "name": "code-explorer/backend",
+    "description": "CodeExplorer - CakePHP 5 Codebase Analyzer Backend",
+    "type": "project",
+    "license": "MIT",
+    "require": {
+        "php": "^8.2",
+        "slim/slim": "^4.12",
+        "slim/psr7": "^1.6",
+        "nikic/php-parser": "^5.0",
+        "symfony/finder": "^7.0",
+        "league/flysystem": "^3.0",
+        "guzzlehttp/guzzle": "^7.8"
+    },
+    "require-dev": {
+        "phpunit/phpunit": "^10.0"
+    },
+    "autoload": {
+        "psr-4": {
+            "CodeExplorer\\": "src/"
+        }
+    },
+    "scripts": {
+        "start": "php -S localhost:8080 -t public"
+    }
+}
+

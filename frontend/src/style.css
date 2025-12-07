@@ -1,0 +1,188 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-primary: #0f0f12;
+  --bg-secondary: #16161b;
+  --bg-tertiary: #1e1e24;
+  --bg-elevated: #26262e;
+  --border-color: #2e2e38;
+  --text-primary: #f4f4f5;
+  --text-secondary: #a1a1aa;
+  --text-muted: #71717a;
+  --accent-primary: #06a4ff;
+  --accent-secondary: #f97316;
+  --success: #10b981;
+  --warning: #f59e0b;
+  --error: #ef4444;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html {
+  font-family: 'Outfit', system-ui, sans-serif;
+}
+
+body {
+  margin: 0;
+  background: linear-gradient(135deg, var(--bg-primary) 0%, #0d0d10 100%);
+  color: var(--text-primary);
+  min-height: 100vh;
+}
+
+#app {
+  min-height: 100vh;
+}
+
+/* Scrollbar styling */
+::-webkit-scrollbar {
+  width: 8px;
+  height: 8px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--bg-secondary);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--border-color);
+  border-radius: 4px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: #3e3e4a;
+}
+
+/* Code highlighting overrides */
+.hljs {
+  background: transparent !important;
+  padding: 0 !important;
+}
+
+/* Mermaid diagram styling */
+.mermaid {
+  background: transparent !important;
+}
+
+.mermaid svg {
+  max-width: 100%;
+  height: auto;
+}
+
+/* Custom utility classes */
+@layer components {
+  .glass-panel {
+    @apply bg-obsidian-900/80 backdrop-blur-xl border border-obsidian-700/50 rounded-xl shadow-2xl;
+  }
+
+  .glass-panel-dark {
+    @apply bg-obsidian-950/90 backdrop-blur-xl border border-obsidian-800/50 rounded-xl shadow-2xl;
+  }
+
+  .btn-primary {
+    @apply px-4 py-2 bg-electric-600 hover:bg-electric-500 text-white font-medium rounded-lg transition-all duration-200 shadow-lg shadow-electric-900/30 hover:shadow-electric-800/40;
+  }
+
+  .btn-secondary {
+    @apply px-4 py-2 bg-obsidian-700 hover:bg-obsidian-600 text-white font-medium rounded-lg transition-all duration-200 border border-obsidian-600;
+  }
+
+  .btn-ghost {
+    @apply px-4 py-2 hover:bg-obsidian-800/50 text-obsidian-300 hover:text-white font-medium rounded-lg transition-all duration-200;
+  }
+
+  .input-field {
+    @apply w-full px-4 py-3 bg-obsidian-900 border border-obsidian-700 rounded-lg text-white placeholder-obsidian-500 focus:outline-none focus:border-electric-500 focus:ring-1 focus:ring-electric-500/30 transition-all;
+  }
+
+  .tab-button {
+    @apply px-4 py-2 text-sm font-medium text-obsidian-400 hover:text-white border-b-2 border-transparent hover:border-obsidian-600 transition-all duration-200;
+  }
+
+  .tab-button-active {
+    @apply text-electric-400 border-electric-500;
+  }
+
+  .file-item {
+    @apply flex items-center gap-2 px-3 py-2 hover:bg-obsidian-800/50 rounded-lg cursor-pointer transition-colors text-sm;
+  }
+
+  .file-item-active {
+    @apply bg-electric-900/30 text-electric-400;
+  }
+
+  .badge {
+    @apply inline-flex items-center px-2 py-0.5 rounded-full text-xs font-medium;
+  }
+
+  .badge-blue {
+    @apply bg-electric-900/50 text-electric-400 border border-electric-700/50;
+  }
+
+  .badge-orange {
+    @apply bg-ember-900/50 text-ember-400 border border-ember-700/50;
+  }
+
+  .badge-green {
+    @apply bg-emerald-900/50 text-emerald-400 border border-emerald-700/50;
+  }
+
+  .badge-purple {
+    @apply bg-violet-900/50 text-violet-400 border border-violet-700/50;
+  }
+
+  .badge-gray {
+    @apply bg-obsidian-800/50 text-obsidian-400 border border-obsidian-700/50;
+  }
+}
+
+/* Animation utilities */
+.fade-enter-active,
+.fade-leave-active {
+  transition: opacity 0.2s ease;
+}
+
+.fade-enter-from,
+.fade-leave-to {
+  opacity: 0;
+}
+
+.slide-enter-active,
+.slide-leave-active {
+  transition: transform 0.3s ease, opacity 0.3s ease;
+}
+
+.slide-enter-from,
+.slide-leave-to {
+  transform: translateX(-10px);
+  opacity: 0;
+}
+
+/* Loading animation */
+.loading-spinner {
+  width: 24px;
+  height: 24px;
+  border: 2px solid var(--border-color);
+  border-top-color: var(--accent-primary);
+  border-radius: 50%;
+  animation: spin 0.8s linear infinite;
+}
+
+@keyframes spin {
+  to {
+    transform: rotate(360deg);
+  }
+}
+
+/* Glow effects */
+.glow-blue {
+  box-shadow: 0 0 20px rgba(6, 164, 255, 0.2), 0 0 40px rgba(6, 164, 255, 0.1);
+}
+
+.glow-orange {
+  box-shadow: 0 0 20px rgba(249, 115, 22, 0.2), 0 0 40px rgba(249, 115, 22, 0.1);
+}
+
